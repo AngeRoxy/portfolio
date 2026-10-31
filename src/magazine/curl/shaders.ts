@@ -42,6 +42,7 @@ export const sheetVertex = /* glsl */ `
   varying vec3 vNormal;
   varying float vLift;
   varying vec3 vView;
+  varying float vX;
 
   void main() {
     vec2 p = position.xy;
@@ -64,6 +65,7 @@ export const sheetVertex = /* glsl */ `
     vSheet = p;
     vNormal = nrm;
     vLift = pos.z;
+    vX = pos.x;
     vUv = vec2(p.x / uSize.x, 1.0 - p.y / uSize.y);
 
     vec3 world = vec3(uSpine.x + pos.x, -(uSpine.y + pos.y), pos.z + 0.5);
@@ -79,11 +81,14 @@ export const sheetFragment = /* glsl */ `
   uniform sampler2D uFront;
   uniform sampler2D uBack;
   uniform float uStrength;
+  uniform float uVanish;
+  uniform float uEdgeFade;
   varying vec2 vUv;
   varying vec2 vSheet;
   varying vec3 vNormal;
   varying float vLift;
   varying vec3 vView;
+  varying float vX;
 
   void main() {
     // Which face shows is decided on the smooth normal, not per triangle:
@@ -107,7 +112,9 @@ export const sheetFragment = /* glsl */ `
     // The flap throws a shadow on the part of the sheet still lying flat.
     if (dot(vSheet - uOrigin, uNormal) <= 0.0) color *= 1.0 - castShadow(vSheet) * uStrength;
 
-    gl_FragColor = vec4(color, 1.0);
+    // Single page only: paper passing beyond the spine dissolves, and the sheet fades as it lands.
+    float alpha = mix(1.0, smoothstep(-0.4 * uSize.x, -0.01 * uSize.x, vX), uEdgeFade) * uVanish;
+    gl_FragColor = vec4(color, alpha);
   }
 `;
 

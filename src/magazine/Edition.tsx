@@ -9,14 +9,12 @@ import { BottomBar, CvButton, LOCALE_STORAGE_KEY, MUTED_STORAGE_KEY, TopBar } fr
 import { Cursor } from '@/ui/Cursor';
 import { Book } from './Book';
 import { PAGE_COUNT, pageToPosition, positionToPage, visiblePages } from './pagination';
-import { flipController } from './FlipController';
+import { flipController, PLAY_DURATION } from './FlipController';
 import { computeLayout, spineX, type Layout } from './layout';
 import { useMagazine } from './store';
 import { useGestures } from './useGestures';
 
 const Laptop = dynamic(() => import('@/stage/Laptop'), { ssr: false });
-
-const PLAY_DURATION = 1800;
 
 function laptopRect(layout: Layout) {
   const { W, H, top, mode } = layout;

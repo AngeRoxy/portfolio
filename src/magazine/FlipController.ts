@@ -35,6 +35,9 @@ interface Session {
   ready: boolean;
   released: boolean;
   moved: boolean;
+  /** Pages uncovered by this turn, and whether they have started printing. */
+  fresh: number[];
+  revealed: boolean;
   raf: number;
   curl: Curl | null;
 }
@@ -44,7 +47,8 @@ const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
 
-const PLAY_DURATION = 1700;
+/** Longest entrance animation of a page, delays included. */
+export const PLAY_DURATION = 2000;
 
 /**
  * Turns pages. The DOM magazine stays the source of truth at rest; while a sheet moves,
@@ -196,6 +200,8 @@ export class FlipController {
       ready: false,
       released: false,
       moved: false,
+      fresh: [],
+      revealed: false,
       raf: 0,
       curl: null,
     };
@@ -211,6 +217,7 @@ export class FlipController {
         // Swap the DOM in the same frame as the first WebGL drawing.
         const visibleNow = visiblePages(layout.mode, position);
         const fresh = desc.under.filter((p) => !visibleNow.includes(p));
+        session.fresh = fresh;
         this.s.setReveal(fresh, 'pending');
         this.s.set({ flip: desc });
         if (session.released) this.release();
@@ -239,8 +246,15 @@ export class FlipController {
       W,
       H,
       shadowFrom: mode === 'spread' ? -W : 0,
+      vanish: mode === 'single',
       curl,
     });
+    // The uncovered page starts printing while the turned sheet is still settling.
+    const landing = session.flip.dir === 'next' ? curl.progress > 0.82 : curl.progress < 0.18;
+    if (landing && !session.revealed && session.kind !== 'peek') {
+      session.revealed = true;
+      this.reveal(session.fresh);
+    }
   }
 
   private schedule(session: Session) {
@@ -306,9 +320,10 @@ export class FlipController {
 
   /** Let freshly revealed pages play their entrance, then mark them as printed. */
   reveal(pages: number[]) {
-    if (!pages.length) return;
-    this.s.setReveal(pages, 'play');
-    for (const p of pages) {
+    const fresh = pages.filter((p) => this.s.reveal[p] !== 'play');
+    if (!fresh.length) return;
+    this.s.setReveal(fresh, 'play');
+    for (const p of fresh) {
       window.clearTimeout(this.playTimers.get(p));
       this.playTimers.set(
         p,

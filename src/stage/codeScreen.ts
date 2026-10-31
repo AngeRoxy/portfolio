@@ -13,7 +13,7 @@ const TREE: [depth: number, name: string, active?: boolean][] = [
   [3, 'snapshot'],
   [3, 'FlipController.ts'],
   [3, 'book.ts'],
-  [2, 'spreads'],
+  [2, 'editorial'],
   [2, 'content'],
   [2, 'i18n'],
   [1, 'public'],

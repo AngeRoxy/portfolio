@@ -25,6 +25,8 @@ export interface CurlFrame {
   H: number;
   /** Left bound of the shadow-receiving area, in sheet coordinates (-W for a spread). */
   shadowFrom: number;
+  /** Single page: a turned page dissolves as it leaves the frame instead of lying beside the next. */
+  vanish: boolean;
   curl: Curl;
 }
 
@@ -86,6 +88,8 @@ export class CurlRenderer {
       uSpine: { value: [0, 0] },
       uStrength: { value: 0 },
       uFlap: { value: 0 },
+      uVanish: { value: 1 },
+      uEdgeFade: { value: 0 },
       uFront: { value: null },
       uBack: { value: null },
     };
@@ -95,6 +99,7 @@ export class CurlRenderer {
       vertexShader: sheetVertex,
       fragmentShader: sheetFragment,
       side: DoubleSide,
+      transparent: true,
     });
     const shadowMaterial = new ShaderMaterial({
       uniforms: this.uniforms,
@@ -158,7 +163,7 @@ export class CurlRenderer {
     this.textures.delete(canvas);
   }
 
-  draw({ spineX, top, W, H, shadowFrom, curl }: CurlFrame) {
+  draw({ spineX, top, W, H, shadowFrom, vanish, curl }: CurlFrame) {
     this.ensureGeometry(W, H, shadowFrom);
     const u = this.uniforms;
     u.uOrigin.value = [curl.origin.x, curl.origin.y];
@@ -174,6 +179,9 @@ export class CurlRenderer {
     const fadeIn = Math.min(1, curl.progress / 0.04);
     const fadeOut = Math.min(1, (1 - curl.progress) / 0.08);
     u.uStrength.value = Math.max(0, Math.min(fadeIn, fadeOut));
+    const t = Math.min(1, Math.max(0, (curl.progress - 0.9) / 0.09));
+    u.uVanish.value = vanish ? 1 - t * t * (3 - 2 * t) : 1;
+    u.uEdgeFade.value = vanish ? 1 : 0;
     this.renderer.render(this.scene, this.camera);
   }
 

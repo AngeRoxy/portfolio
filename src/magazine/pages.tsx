@@ -1,9 +1,9 @@
 import type { ComponentType } from 'react';
 import type { Dictionary } from '@/i18n';
-import { CoverPage } from '@/spreads/cover/CoverPage';
-import { IntroPhotoPage } from '@/spreads/introduction/IntroPhotoPage';
-import { IntroTextPage } from '@/spreads/introduction/IntroTextPage';
-import { ChapterPlaceholder, type Tone } from '@/spreads/placeholder/ChapterPlaceholder';
+import { CoverPage } from '@/editorial/cover/CoverPage';
+import { IntroPhotoPage } from '@/editorial/introduction/IntroPhotoPage';
+import { IntroTextPage } from '@/editorial/introduction/IntroTextPage';
+import { ChapterPlaceholder, type Tone } from '@/editorial/placeholder/ChapterPlaceholder';
 
 export interface PageDef {
   n: number;

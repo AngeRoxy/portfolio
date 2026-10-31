@@ -2,7 +2,7 @@ import type { Localized } from './types';
 
 export interface Skill {
   name: string;
-  /** Dominant technologies get a monumental treatment on the skills spread. */
+  /** Dominant technologies get a monumental treatment on the skills page. */
   featured?: boolean;
 }
 

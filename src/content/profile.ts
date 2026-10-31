@@ -1,7 +1,7 @@
 import type { Localized, RichText } from './types';
 
 /**
- * Personal information shown on the cover and the introduction spread.
+ * Personal information shown on the cover and the introduction pages.
  * Text in the introduction comes from Roxanne's own page mockup.
  */
 export const profile = {
