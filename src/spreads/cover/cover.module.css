@@ -1,0 +1,219 @@
+.cover {
+  position: absolute;
+  inset: 0;
+  background: #0a0a0b;
+  color: var(--color-paper);
+  font-family: var(--font-display);
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 46% 38% at 48% 50%, rgba(194, 26, 34, 0.55), rgba(142, 17, 22, 0.22) 55%, transparent 80%),
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(142, 17, 22, 0.18), transparent 70%);
+}
+
+.masthead {
+  position: absolute;
+  top: 5.5cqh;
+  left: 6cqw;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  font-size: max(9px, 1.9cqw);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.edition {
+  font-weight: 700;
+}
+
+.portfolio {
+  color: var(--color-red-title);
+  font-weight: 500;
+}
+
+.rule {
+  width: 2.6em;
+  height: 1px;
+  margin: 0.2em 0;
+  background: rgba(243, 240, 234, 0.5);
+}
+
+.year {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  opacity: 0.8;
+}
+
+.role {
+  position: absolute;
+  top: 5.5cqh;
+  right: 6cqw;
+  z-index: 3;
+  max-width: 13em;
+  margin: 0;
+  padding-right: 0.9em;
+  border-right: 1px solid var(--color-red-title);
+  font-size: max(9px, 1.8cqw);
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.name {
+  position: absolute;
+  top: 16.5cqh;
+  left: 5cqw;
+  right: 4cqw;
+  z-index: 1;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: min(25cqw, 18.5cqh);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 62;
+  line-height: 0.8;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: var(--color-red-title);
+}
+
+.nameLine {
+  display: block;
+  background: linear-gradient(180deg, #d0222b 0%, #a8141b 70%, #7d0f14 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.portrait {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: 2;
+  height: min(79cqh, 118cqw);
+  width: auto;
+  transform: translateX(-54%);
+  filter: drop-shadow(0 0 3cqw rgba(0, 0, 0, 0.55));
+}
+
+.tagline {
+  position: absolute;
+  left: 6cqw;
+  top: 55cqh;
+  z-index: 3;
+  max-width: 30cqw;
+}
+
+.verbs {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: min(4.6cqw, 3.6cqh);
+  font-weight: 400;
+  font-variation-settings: 'wdth' 80;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+}
+
+.red {
+  color: var(--color-red-title);
+}
+
+.shortRule {
+  display: block;
+  width: 7cqw;
+  height: 1px;
+  margin: 2.2cqh 0 1.6cqh;
+  background: var(--color-red-title);
+}
+
+.coverLine {
+  margin: 0;
+  font-size: max(8px, 1.45cqw);
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(243, 240, 234, 0.82);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
+}
+
+.issue {
+  position: absolute;
+  left: 6cqw;
+  bottom: 5cqh;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  font-size: max(8px, 1.6cqw);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
+}
+
+.cross {
+  color: var(--color-red-title);
+  font-weight: 300;
+  line-height: 1;
+}
+
+.keywords {
+  position: absolute;
+  right: 6cqw;
+  bottom: 5cqh;
+  z-index: 3;
+  margin: 0;
+  padding: 0 0.9em 0 0;
+  list-style: none;
+  border-right: 1px solid var(--color-red-title);
+  font-size: max(8px, 1.5cqw);
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-align: right;
+  text-transform: uppercase;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
+}
+
+/* Tall single page on phones */
+@container (aspect-ratio < 0.7) {
+  .name {
+    top: 13cqh;
+    font-size: 27cqw;
+  }
+
+  .portrait {
+    height: auto;
+    width: 104cqw;
+    transform: translateX(-50%);
+  }
+
+  .tagline {
+    top: auto;
+    bottom: 26cqh;
+    max-width: 44cqw;
+  }
+
+  .verbs {
+    font-size: 6.4cqw;
+  }
+
+  .coverLine {
+    font-size: max(8px, 2.6cqw);
+  }
+
+  .masthead,
+  .role,
+  .issue,
+  .keywords {
+    font-size: max(8px, 2.7cqw);
+  }
+}

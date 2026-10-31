@@ -1,0 +1,36 @@
+{
+  "name": "the-digital-edition",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "code-snippet": "node scripts/build-code-snippet.mjs",
+    "predev": "node scripts/build-code-snippet.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/build-code-snippet.mjs",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "modern-screenshot": "^4.7.0",
+    "motion": "^14.9.0",
+    "next": "^16.4.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "zustand": "^5.0.16"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "sharp": "^0.35.5",
+    "shiki": "^4.5.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3"
+  }
+}

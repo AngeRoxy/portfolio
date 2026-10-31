@@ -1,0 +1,254 @@
+/* ------------------------------------------------ left page: the portrait */
+
+.photoPage {
+  position: absolute;
+  inset: 0;
+  background: #19191b;
+  color: var(--color-paper);
+}
+
+.photoPage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 70% 70%, rgba(142, 17, 22, 0.32), transparent 70%);
+}
+
+.bigNumber {
+  position: absolute;
+  left: -2cqw;
+  bottom: -7cqh;
+  font-family: var(--font-display);
+  font-size: 62cqh;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 62;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(243, 240, 234, 0.22);
+  user-select: none;
+}
+
+.vertical {
+  position: absolute;
+  top: 7cqh;
+  left: 6cqw;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding-top: 1.2em;
+  border-bottom: 1px solid var(--color-red-title);
+  font-family: var(--font-mono);
+  font-size: max(9px, 1.45cqw);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(243, 240, 234, 0.7);
+}
+
+.plate {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  width: min(100cqw, 42.5cqh);
+  overflow: hidden;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10cqh 1.4em 1.4em;
+  background: linear-gradient(to top, rgba(10, 10, 11, 0.85), transparent);
+  font-family: var(--font-mono);
+  font-size: max(8px, 1.25cqw);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(243, 240, 234, 0.75);
+}
+
+.folioLeft {
+  position: absolute;
+  left: 6cqw;
+  bottom: 4.5cqh;
+  font-family: var(--font-mono);
+  font-size: max(9px, 1.4cqw);
+  letter-spacing: 0.14em;
+  color: rgba(243, 240, 234, 0.7);
+}
+
+/* ------------------------------------------------ right page: the words */
+
+.textPage {
+  position: absolute;
+  inset: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.scroll {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 6cqh 7cqw 4.5cqh 9cqw;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.kicker {
+  display: flex;
+  gap: 1em;
+  align-items: baseline;
+  margin: 0 0 3cqh;
+  font-family: var(--font-mono);
+  font-size: max(9px, 1.45cqw);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-graphite);
+}
+
+.kickerNumber {
+  color: var(--color-red);
+  font-weight: 700;
+}
+
+.title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-size: min(15.5cqw, 10.5cqh);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 62;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+.titleLine {
+  display: block;
+}
+
+.titleRed {
+  color: var(--color-red);
+}
+
+.titleDot {
+  color: var(--color-ink);
+}
+
+.role {
+  margin: 3cqh 0 0;
+  font-family: var(--font-display);
+  font-size: max(11px, 2.4cqw);
+  font-variation-settings: 'wdth' 100;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.roleRule {
+  display: block;
+  width: 9cqw;
+  height: 2px;
+  margin-top: 1.6cqh;
+  background: var(--color-red);
+}
+
+.body {
+  margin-top: 3.5cqh;
+  margin-left: auto;
+  max-width: 70cqw;
+  font-size: clamp(12.5px, 2.3cqw, 19px);
+  line-height: 1.55;
+  color: #232325;
+}
+
+.body p {
+  margin: 0 0 0.9em;
+}
+
+.body p:first-child::first-letter {
+  float: left;
+  margin: 0.06em 0.08em 0 0;
+  font-family: var(--font-display);
+  font-size: 3.15em;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 62;
+  line-height: 0.8;
+  color: var(--color-red);
+}
+
+.em {
+  font-style: normal;
+  color: var(--color-red);
+}
+
+.signoff {
+  margin-top: auto;
+  padding-top: 2cqh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.signature {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: max(26px, 6cqw);
+  line-height: 1;
+  color: var(--color-red);
+}
+
+.folioRight {
+  font-family: var(--font-mono);
+  font-size: max(9px, 1.4cqw);
+  letter-spacing: 0.14em;
+  color: var(--color-graphite);
+}
+
+@container (aspect-ratio < 0.7) {
+  .plate {
+    width: 100cqw;
+  }
+
+  .bigNumber {
+    display: none;
+  }
+
+  .vertical {
+    z-index: 2;
+    color: var(--color-paper);
+  }
+
+  .scroll {
+    padding: 6cqh 7cqw 4cqh;
+  }
+
+  .title {
+    font-size: 19cqw;
+  }
+
+  .body {
+    max-width: none;
+    font-size: clamp(14px, 4.1cqw, 17px);
+  }
+
+  .kicker,
+  .folioLeft,
+  .folioRight,
+  .caption {
+    font-size: max(9px, 2.6cqw);
+  }
+
+  .role {
+    font-size: max(11px, 3.6cqw);
+  }
+}
