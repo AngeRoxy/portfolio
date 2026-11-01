@@ -37,8 +37,8 @@
   padding-top: 1.2em;
   border-bottom: 1px solid var(--color-red-title);
   font-family: var(--font-mono);
-  font-size: max(9px, 1.45cqw);
-  letter-spacing: 0.24em;
+  font-size: var(--type-label);
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: rgba(243, 240, 234, 0.7);
 }
@@ -69,10 +69,10 @@
   padding: 10cqh 1.4em 1.4em;
   background: linear-gradient(to top, rgba(10, 10, 11, 0.85), transparent);
   font-family: var(--font-mono);
-  font-size: max(8px, 1.25cqw);
+  font-size: var(--type-label);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(243, 240, 234, 0.75);
+  color: rgba(243, 240, 234, 0.85);
 }
 
 .folioLeft {
@@ -80,9 +80,9 @@
   left: 6cqw;
   bottom: 4.5cqh;
   font-family: var(--font-mono);
-  font-size: max(9px, 1.4cqw);
+  font-size: var(--type-label);
   letter-spacing: 0.14em;
-  color: rgba(243, 240, 234, 0.7);
+  color: rgba(243, 240, 234, 0.75);
 }
 
 /* ------------------------------------------------ right page: the words */
@@ -108,10 +108,10 @@
   display: flex;
   gap: 1em;
   align-items: baseline;
-  margin: 0 0 3cqh;
+  margin: 0 0 2.6cqh;
   font-family: var(--font-mono);
-  font-size: max(9px, 1.45cqw);
-  letter-spacing: 0.2em;
+  font-size: var(--type-label);
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-graphite);
 }
@@ -126,7 +126,7 @@
   display: flex;
   flex-direction: column;
   font-family: var(--font-display);
-  font-size: min(15.5cqw, 10.5cqh);
+  font-size: min(12cqw, 8.2cqh);
   font-weight: 800;
   font-variation-settings: 'wdth' 62;
   line-height: 0.86;
@@ -146,9 +146,9 @@
 }
 
 .role {
-  margin: 3cqh 0 0;
+  margin: 2.2cqh 0 0;
   font-family: var(--font-display);
-  font-size: max(11px, 2.4cqw);
+  font-size: var(--type-meta);
   font-variation-settings: 'wdth' 100;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -158,21 +158,21 @@
   display: block;
   width: 9cqw;
   height: 2px;
-  margin-top: 1.6cqh;
+  margin-top: 1.4cqh;
   background: var(--color-red);
 }
 
 .body {
-  margin-top: 3.5cqh;
+  margin-top: 2.4cqh;
   margin-left: auto;
-  max-width: 70cqw;
-  font-size: clamp(12.5px, 2.3cqw, 19px);
-  line-height: 1.55;
-  color: #232325;
+  max-width: 82cqw;
+  font-size: var(--type-lead);
+  line-height: 1.52;
+  color: #1d1d1f;
 }
 
 .body p {
-  margin: 0 0 0.9em;
+  margin: 0 0 0.6em;
 }
 
 .body p:first-child::first-letter {
@@ -193,7 +193,7 @@
 
 .signoff {
   margin-top: auto;
-  padding-top: 2cqh;
+  padding-top: 1cqh;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -202,14 +202,14 @@
 .signature {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: max(26px, 6cqw);
+  font-size: max(22px, 4.4cqw);
   line-height: 1;
   color: var(--color-red);
 }
 
 .folioRight {
   font-family: var(--font-mono);
-  font-size: max(9px, 1.4cqw);
+  font-size: var(--type-label);
   letter-spacing: 0.14em;
   color: var(--color-graphite);
 }
@@ -238,17 +238,5 @@
 
   .body {
     max-width: none;
-    font-size: clamp(14px, 4.1cqw, 17px);
-  }
-
-  .kicker,
-  .folioLeft,
-  .folioRight,
-  .caption {
-    font-size: max(9px, 2.6cqw);
-  }
-
-  .role {
-    font-size: max(11px, 3.6cqw);
   }
 }

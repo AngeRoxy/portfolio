@@ -1,0 +1,245 @@
+.page {
+  position: absolute;
+  inset: 0;
+}
+
+.paper {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.graphite {
+  background: var(--color-graphite);
+  color: var(--color-paper);
+}
+
+.graphite::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 85% 90%, rgba(142, 17, 22, 0.3), transparent 70%);
+}
+
+.scroll {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 6cqh 7cqw 9cqh 6cqw;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.graphite .scroll {
+  padding: 6cqh 7cqw 9cqh 9cqw;
+}
+
+.paper .scroll > p:first-child {
+  color: var(--color-graphite);
+}
+
+.kickerSecond {
+  margin-bottom: 1cqh;
+}
+
+.title {
+  margin: 2.4cqh 0 1cqh;
+  max-width: 80cqw;
+  font-family: var(--font-display);
+  font-size: min(11.5cqw, 8cqh);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 62;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.title span {
+  display: block;
+}
+
+.steps {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4cqw;
+  align-items: start;
+  padding: 1.6cqh 0;
+  border-top: 1px solid rgba(11, 11, 12, 0.18);
+  outline: none;
+}
+
+.graphite .step {
+  border-top-color: rgba(243, 240, 234, 0.2);
+}
+
+/* ------------------------------------------------ split-flap numbers */
+
+.flaps {
+  display: flex;
+  gap: 0.08em;
+  font-size: min(9cqw, 6.4cqh);
+  perspective: 600px;
+}
+
+.flap {
+  position: relative;
+  display: inline-block;
+  width: 0.72em;
+  padding: 0.08em 0 0.04em;
+  border-radius: 0.06em;
+  background: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 62;
+  line-height: 1;
+  text-align: center;
+  color: var(--color-paper);
+  transform-origin: 50% 50%;
+}
+
+.graphite .flap {
+  background: #141415;
+  color: var(--color-red-title);
+}
+
+/* the split of the tile */
+.flap::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.55);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.step:hover .flap,
+.step:focus-visible .flap {
+  animation: flap-again 0.75s var(--ease-expo) both;
+  animation-delay: var(--fd, 0ms);
+}
+
+@keyframes flap-again {
+  0% {
+    transform: rotateX(0deg);
+  }
+  40% {
+    transform: rotateX(-180deg);
+  }
+  41% {
+    transform: rotateX(180deg);
+  }
+  100% {
+    transform: rotateX(360deg);
+  }
+}
+
+/* ------------------------------------------------ step text */
+
+.stepTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: min(7.2cqw, 5cqh);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 70;
+  line-height: 0.95;
+  text-transform: uppercase;
+  transition: color 0.35s ease;
+}
+
+.step:hover .stepTitle,
+.step:focus-visible .stepTitle {
+  color: var(--color-red);
+}
+
+.graphite .step:hover .stepTitle,
+.graphite .step:focus-visible .stepTitle {
+  color: var(--color-red-title);
+}
+
+.example {
+  margin: 1.2cqh 0 0;
+  max-width: 64cqw;
+  font-family: var(--font-text);
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+
+.exampleLabel {
+  display: block;
+  margin-bottom: 0.45em;
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.em {
+  font-style: italic;
+  font-family: var(--font-serif);
+  font-size: 1.08em;
+  color: var(--color-red);
+}
+
+.graphite .em {
+  color: var(--color-paper);
+  text-decoration: underline 1px var(--color-red-title);
+  text-underline-offset: 0.2em;
+}
+
+/* ------------------------------------------------ the cover's verbs, closing the chapter */
+
+.verbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.35em;
+  margin: 2cqh 0 0;
+  padding-top: 2.4cqh;
+  border-top: 1px solid rgba(243, 240, 234, 0.35);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: min(6.4cqw, 4.6cqh);
+  line-height: 1.05;
+}
+
+.verbRed {
+  color: var(--color-red-title);
+}
+
+@container (aspect-ratio < 0.7) {
+  .scroll,
+  .graphite .scroll {
+    padding: 6cqh 7cqw 9cqh;
+  }
+
+  .title {
+    font-size: 15cqw;
+  }
+
+  .flaps {
+    font-size: 12cqw;
+  }
+
+  .stepTitle {
+    font-size: 9cqw;
+  }
+
+  .example {
+    max-width: none;
+  }
+
+  .verbs {
+    font-size: 9cqw;
+  }
+}

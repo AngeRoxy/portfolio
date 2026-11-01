@@ -5,6 +5,8 @@ import type { Layout } from './layout';
 
 export type Phase = 'intro' | 'ready';
 export type CursorState = 'default' | 'link' | 'corner-next' | 'corner-prev' | 'grab';
+/** The page-turning guide: offered on a first visit, or asked for from the menu. */
+export type HowTo = 'closed' | 'auto' | 'menu';
 
 interface MagazineState {
   locale: Locale;
@@ -18,6 +20,7 @@ interface MagazineState {
   cursor: CursorState;
   muted: boolean;
   reducedMotion: boolean;
+  howTo: HowTo;
   set: (patch: Partial<Omit<MagazineState, 'set' | 'setReveal'>>) => void;
   setReveal: (pages: number[], state: RevealState) => void;
 }
@@ -33,6 +36,7 @@ export const useMagazine = create<MagazineState>((set) => ({
   cursor: 'default',
   muted: false,
   reducedMotion: false,
+  howTo: 'closed',
   set: (patch) => set(patch),
   setReveal: (pages, state) =>
     set((s) => {

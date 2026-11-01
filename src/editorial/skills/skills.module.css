@@ -1,0 +1,307 @@
+/* ------------------------------------------------ left page: the poster */
+
+.posterPage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12cqh 6cqw 11cqh;
+  background: #0b0b0c;
+  color: var(--color-paper);
+}
+
+.posterKicker {
+  position: absolute;
+  top: 6cqh;
+  left: 6cqw;
+}
+
+.poster {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8cqh;
+}
+
+.word {
+  display: block;
+}
+
+.wordSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.wordSvg text {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+/* --ex / --ey follow the cursor; at rest the letters stand out towards the bottom right */
+.layer {
+  fill: #3a3a3c;
+  transform: translate(calc(var(--ex, 2.6) * var(--i) * 1px), calc(var(--ey, 2.6) * var(--i) * 1px));
+  transition: transform 0.45s var(--ease-expo);
+}
+
+.paper {
+  fill: var(--color-paper);
+}
+
+.red {
+  fill: var(--color-red-title);
+}
+
+.outline {
+  fill: #0b0b0c;
+  stroke: var(--color-paper);
+  stroke-width: 2.5px;
+}
+
+.posterLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em 1.6em;
+  align-items: baseline;
+  margin: 4.5cqh 0 0;
+}
+
+.posterRole {
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-red-title);
+}
+
+.posterCaption {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--type-lead);
+  color: rgba(243, 240, 234, 0.9);
+}
+
+/* ------------------------------------------------ right page: the index */
+
+.indexPage {
+  position: absolute;
+  inset: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.indexScroll {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 6cqh 7cqw 4.5cqh 9cqw;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.indexKicker {
+  color: var(--color-graphite);
+}
+
+.indexTitle {
+  margin: 1.6cqh 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.22em;
+  font-family: var(--font-display);
+  font-size: min(8.4cqw, 5.8cqh);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 62;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.indexTail {
+  font-family: var(--font-serif);
+  font-size: 0.8em;
+  font-weight: 400;
+  font-style: italic;
+  font-variation-settings: normal;
+  line-height: 1.05;
+  text-transform: none;
+  color: var(--color-red);
+}
+
+.note {
+  max-width: 74cqw;
+  margin: 1.2cqh 0 0.6cqh;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--type-meta);
+  line-height: 1.35;
+  color: var(--color-graphite);
+}
+
+.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(12px, 2.7cqw, 17px);
+}
+
+.matrix th,
+.matrix td {
+  padding: 0;
+  font-weight: inherit;
+}
+
+.projectHead {
+  position: relative;
+  width: 8cqw;
+  height: 4.4em;
+  transition: color 0.3s ease;
+}
+
+/* diagonal heads: shorter than vertical ones, the classic set of a comparison table */
+.projectHead span {
+  position: absolute;
+  left: 50%;
+  bottom: 0.7em;
+  transform: rotate(-42deg);
+  transform-origin: 0 50%;
+  font-family: var(--font-mono);
+  font-size: max(10px, 0.7em);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.projectHead[data-active='true'] {
+  color: var(--color-red);
+}
+
+.skillRow > * {
+  border-top: 1px solid rgba(11, 11, 12, 0.12);
+  transition: opacity 0.35s ease;
+}
+
+tbody .skillRow:first-child > * {
+  border-top-color: var(--color-ink);
+}
+
+.groupLabel {
+  width: 5cqw;
+  padding-top: 0.55em !important;
+  vertical-align: top;
+}
+
+.groupLabel span {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: max(9.5px, 0.66em);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-red);
+}
+
+.skillName {
+  padding: 0.1em 0 !important;
+  text-align: left;
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 85;
+  font-weight: 600 !important;
+  line-height: 1.12;
+  transition: color 0.3s ease;
+}
+
+.skillRow[data-active='true'] .skillName {
+  color: var(--color-red);
+}
+
+.skillRow[data-dim='true'] .skillName,
+.skillRow[data-dim='true'] .cell {
+  opacity: 0.32;
+}
+
+.cell {
+  text-align: center;
+  vertical-align: middle;
+  transition: background-color 0.3s ease;
+}
+
+.cell[data-col-active='true'] {
+  background: rgba(142, 17, 22, 0.07);
+}
+
+.dot {
+  display: inline-block;
+  vertical-align: middle;
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: var(--color-red);
+  transition: transform 0.4s var(--ease-expo);
+}
+
+.cell[data-used='false'] .dot {
+  width: 0.9em;
+  height: 1px;
+  border-radius: 0;
+  background: rgba(11, 11, 12, 0.25);
+}
+
+.skillRow[data-active='true'] .cell[data-used='true'] .dot,
+.cell[data-col-active='true'][data-used='true'] .dot {
+  transform: scale(1.55);
+}
+
+.everywhere {
+  margin: 1.4cqh 0 0;
+  max-width: 74cqw;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--type-meta);
+  line-height: 1.25;
+}
+
+/* ------------------------------------------------ phones */
+
+@container (aspect-ratio < 0.7) {
+  .posterPage {
+    padding: 14cqh 7cqw 12cqh;
+  }
+
+  .indexScroll {
+    padding: 6cqh 7cqw 9cqh;
+  }
+
+  .everywhere {
+    max-width: none;
+  }
+
+  .indexTitle {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 14cqw;
+  }
+
+  .note {
+    max-width: none;
+  }
+
+  .matrix {
+    font-size: clamp(15px, 4.1cqw, 17px);
+  }
+
+  .projectHead {
+    width: 11cqw;
+    height: 6.4em;
+  }
+
+  .groupLabel {
+    width: 7cqw;
+  }
+
+}

@@ -10,6 +10,7 @@ import { chapterOf } from '@/magazine/pages';
 import { useMagazine } from '@/magazine/store';
 import { useEdition } from '@/magazine/useEdition';
 import styles from './chrome.module.css';
+import { openHowTo } from './HowTo';
 
 export const MUTED_STORAGE_KEY = 'tde:muted';
 export const LOCALE_STORAGE_KEY = 'tde:locale';
@@ -122,8 +123,6 @@ function ContextMenu() {
     return () => window.removeEventListener('keydown', close);
   }, [open]);
 
-  if (onCover && !canFullscreen) return null;
-
   return (
     <div className={styles.menu}>
       <button
@@ -137,6 +136,16 @@ function ContextMenu() {
       </button>
       {open && (
         <div id="edition-menu" className={styles.panel}>
+          <button
+            type="button"
+            className={styles.panelItem}
+            onClick={() => {
+              setOpen(false);
+              openHowTo();
+            }}
+          >
+            {dict.nav.howTo}
+          </button>
           {!onCover && (
             <button
               type="button"

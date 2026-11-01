@@ -1,0 +1,41 @@
+.kicker {
+  display: flex;
+  gap: 1em;
+  align-items: baseline;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.kickerNumber {
+  color: var(--color-red-title);
+  font-weight: 700;
+}
+
+.folio {
+  position: absolute;
+  bottom: 4.5cqh;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  letter-spacing: 0.14em;
+  opacity: 0.75;
+}
+
+.left {
+  left: 6cqw;
+}
+
+.right {
+  right: 7cqw;
+}
+
+@container (aspect-ratio < 0.7) {
+  /* phones scroll long pages under it, and the bottom bar already gives the page number */
+  .folio {
+    display: none;
+  }
+}

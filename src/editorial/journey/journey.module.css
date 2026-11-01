@@ -1,0 +1,279 @@
+/* ------------------------------------------------ left page: the years */
+
+.yearsPage {
+  position: absolute;
+  inset: 0;
+  background: #0d0d0e;
+  color: var(--color-paper);
+}
+
+.yearsPage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 45% at 15% 85%, rgba(142, 17, 22, 0.26), transparent 70%);
+}
+
+.kickerTop {
+  position: absolute;
+  top: 6cqh;
+  left: 6cqw;
+  z-index: 2;
+}
+
+.entriesPage .kickerTop {
+  left: 9cqw;
+  color: var(--color-graphite);
+}
+
+.yearRow {
+  position: absolute;
+  top: calc(var(--row) * 1cqh);
+  left: 6cqw;
+  right: 0;
+  display: flex;
+  align-items: center;
+  transform: translateY(-50%);
+}
+
+.yearLabel {
+  position: absolute;
+  bottom: calc(100% + 0.6cqh);
+  left: 0.3cqw;
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(243, 240, 234, 0.72);
+  white-space: nowrap;
+}
+
+.year {
+  font-family: var(--font-display);
+  font-size: 15cqh;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 62;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(243, 240, 234, 0.6);
+  transition:
+    color 0.5s var(--ease-soft),
+    -webkit-text-stroke-color 0.5s var(--ease-soft);
+}
+
+.yearRow[data-focus='true'] .year {
+  color: var(--color-red-title);
+  -webkit-text-stroke-color: var(--color-red-title);
+}
+
+/* the red thread: from the year to the spine, then on across the next page */
+.thread {
+  flex: 1;
+  height: 1px;
+  margin-left: 3cqw;
+  background: var(--color-red-title);
+  transform-origin: left center;
+  transition: height 0.3s ease;
+}
+
+.yearRow[data-focus='true'] .thread {
+  height: 2px;
+}
+
+.yearsFoot {
+  position: absolute;
+  left: 6cqw;
+  right: 7cqw;
+  bottom: 10cqh;
+}
+
+.chapterTitle {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-size: min(14cqw, 10cqh);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 62;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+.chapterTail {
+  font-family: var(--font-serif);
+  font-size: 0.62em;
+  font-weight: 400;
+  font-style: italic;
+  font-variation-settings: normal;
+  line-height: 1.05;
+  text-transform: none;
+  color: var(--color-red-title);
+}
+
+.languages {
+  display: flex;
+  gap: 1.2em;
+  align-items: baseline;
+  margin: 3cqh 0 0;
+  font-family: var(--font-text);
+  font-size: var(--type-body);
+  color: rgba(243, 240, 234, 0.9);
+}
+
+.languagesLabel {
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(243, 240, 234, 0.65);
+}
+
+/* ------------------------------------------------ right page: the entries */
+
+.entriesPage {
+  position: absolute;
+  inset: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.entryRow {
+  position: absolute;
+  top: calc(var(--row) * 1cqh);
+  left: 0;
+  right: 7cqw;
+  height: 0;
+}
+
+.entryThread {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14cqw;
+  height: 1px;
+  background: var(--color-red);
+  transform-origin: left center;
+}
+
+.branchThread {
+  left: 8cqw;
+  width: 6cqw;
+}
+
+.branchDrop {
+  position: absolute;
+  bottom: 0;
+  left: 8cqw;
+  width: 1px;
+  height: calc(var(--span) * 1cqh);
+  background: var(--color-red);
+}
+
+.knot {
+  position: absolute;
+  top: 0;
+  left: 14cqw;
+  width: max(6px, 0.9cqw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-red);
+  transform: translate(-50%, -50%);
+  transition: transform 0.4s var(--ease-expo);
+}
+
+.entryRow[data-focus='true'] .knot {
+  transform: translate(-50%, -50%) scale(1.8);
+}
+
+.entryRow[data-focus='true'] .entryThread {
+  height: 2px;
+}
+
+.entry {
+  position: absolute;
+  top: -0.85em;
+  left: 18cqw;
+  right: 0;
+  font-size: var(--type-label);
+}
+
+.entryMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4em;
+  margin: 0;
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+  line-height: 1.7;
+  text-transform: uppercase;
+  color: var(--color-graphite);
+}
+
+.entryMeta > span {
+  white-space: nowrap;
+}
+
+.entryKind {
+  color: var(--color-red);
+}
+
+.entryTitle {
+  margin: 0.5cqh 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(17px, 3.9cqw, 26px);
+  font-weight: 700;
+  font-variation-settings: 'wdth' 74;
+  line-height: 1.04;
+  transition: color 0.4s var(--ease-soft);
+}
+
+.entryRow[data-focus='true'] .entryTitle {
+  color: var(--color-red);
+}
+
+.entryPlace {
+  margin: 0.5cqh 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--type-meta);
+  line-height: 1.25;
+  color: #2e2e30;
+}
+
+.entryDetail {
+  margin: 0.8cqh 0 0;
+  max-width: 66cqw;
+  font-family: var(--font-text);
+  font-size: var(--type-dense);
+  line-height: 1.5;
+  color: #2e2e30;
+}
+
+/* ------------------------------------------------ phones: each page read on its own */
+
+@container (aspect-ratio < 0.7) {
+  .yearRow,
+  .entryRow {
+    top: calc(20cqh + (var(--row) - 25) * 1.2cqh);
+  }
+
+  .branchDrop {
+    height: calc(var(--span) * 1.2cqh);
+  }
+
+  .year {
+    font-size: 12cqh;
+  }
+
+  .chapterTitle {
+    font-size: 13cqw;
+  }
+
+  .entry {
+    left: 19cqw;
+  }
+
+  .entryDetail {
+    max-width: none;
+  }
+}

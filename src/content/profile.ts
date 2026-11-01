@@ -8,9 +8,10 @@ export const profile = {
   firstName: 'Roxanne',
   lastName: 'Kouadio',
 
+  /** Title used on the CV. */
   role: {
-    fr: "Développeuse d'applications",
-    en: 'Application developer',
+    fr: 'Développeuse Full Stack',
+    en: 'Full-stack developer',
   } satisfies Localized,
 
   tagline: {
@@ -50,6 +51,22 @@ export const profile = {
       'I like to *understand, design, build* and see things through to the end. That is how I bring value to every collaboration.',
     ],
   } satisfies Localized<RichText[]>,
+
+  /** From the CV profile: what Roxanne is looking for. */
+  availability: {
+    fr: 'Ouverte à un stage ou à un emploi',
+    en: 'Open to an internship or a job',
+  } satisfies Localized,
+
+  languages: {
+    fr: ['Français', 'Anglais'],
+    en: ['French', 'English'],
+  } satisfies Localized<string[]>,
+
+  interests: {
+    fr: ['Films', 'Jeux vidéo', 'Musique', 'Cinéma'],
+    en: ['Films', 'Video games', 'Music', 'Cinema'],
+  } satisfies Localized<string[]>,
 
   location: {
     fr: 'Abidjan, Côte d’Ivoire',

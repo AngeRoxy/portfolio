@@ -1,9 +1,19 @@
 import type { ComponentType } from 'react';
 import type { Dictionary } from '@/i18n';
+import { ContactPage } from '@/editorial/contact/ContactPage';
 import { CoverPage } from '@/editorial/cover/CoverPage';
 import { IntroPhotoPage } from '@/editorial/introduction/IntroPhotoPage';
 import { IntroTextPage } from '@/editorial/introduction/IntroTextPage';
-import { ChapterPlaceholder, type Tone } from '@/editorial/placeholder/ChapterPlaceholder';
+import { JourneyEntriesPage } from '@/editorial/journey/JourneyEntriesPage';
+import { JourneyYearsPage } from '@/editorial/journey/JourneyYearsPage';
+import { MethodPage } from '@/editorial/method/MethodPage';
+import { ProjectPage } from '@/editorial/projects/ProjectPage';
+import { ProjectsLeadPage } from '@/editorial/projects/ProjectsLeadPage';
+import { gestuniv } from '@/content/projects/gestuniv';
+import { oxmoon } from '@/content/projects/oxmoon';
+import { pepitesKids } from '@/content/projects/pepites-kids';
+import { SkillsIndexPage } from '@/editorial/skills/SkillsIndexPage';
+import { SkillsPosterPage } from '@/editorial/skills/SkillsPosterPage';
 
 export interface PageDef {
   n: number;
@@ -11,26 +21,35 @@ export interface PageDef {
   Component: ComponentType;
 }
 
-const placeholder = (n: number, number: string, chapter: PageDef['chapter'], tone: Tone, opening = false): PageDef => ({
-  n,
-  chapter,
-  Component: () => <ChapterPlaceholder number={number} chapter={chapter} tone={tone} page={n} opening={opening} />,
-});
-
 /** The running order of the edition (chemin de fer). */
 export const PAGES: PageDef[] = [
   { n: 1, chapter: 'cover', Component: CoverPage },
   { n: 2, chapter: 'introduction', Component: IntroPhotoPage },
   { n: 3, chapter: 'introduction', Component: IntroTextPage },
-  placeholder(4, '02', 'journey', 'ink', true),
-  placeholder(5, '02', 'journey', 'paper'),
-  placeholder(6, '03', 'projects', 'red', true),
-  placeholder(7, '03', 'projects', 'ink'),
-  placeholder(8, '04', 'skills', 'ink', true),
-  placeholder(9, '04', 'skills', 'paper'),
-  placeholder(10, '05', 'method', 'paper', true),
-  placeholder(11, '05', 'method', 'graphite'),
-  placeholder(12, '06', 'contact', 'ink', true),
+  { n: 4, chapter: 'journey', Component: JourneyYearsPage },
+  { n: 5, chapter: 'journey', Component: JourneyEntriesPage },
+  {
+    n: 6,
+    chapter: 'projects',
+    Component: () => (
+      <ProjectsLeadPage
+        page={6}
+        contents={[
+          { project: gestuniv, page: 7 },
+          { project: pepitesKids, page: 8 },
+          { project: oxmoon, page: 9 },
+        ]}
+      />
+    ),
+  },
+  { n: 7, chapter: 'projects', Component: () => <ProjectPage project={gestuniv} page={7} tone="ink" figure="5" /> },
+  { n: 8, chapter: 'projects', Component: () => <ProjectPage project={pepitesKids} page={8} tone="paper" figure="360°" /> },
+  { n: 9, chapter: 'projects', Component: () => <ProjectPage project={oxmoon} page={9} tone="ink" withPrint /> },
+  { n: 10, chapter: 'skills', Component: () => <SkillsPosterPage page={10} /> },
+  { n: 11, chapter: 'skills', Component: () => <SkillsIndexPage page={11} /> },
+  { n: 12, chapter: 'method', Component: () => <MethodPage part={1} page={12} /> },
+  { n: 13, chapter: 'method', Component: () => <MethodPage part={2} page={13} /> },
+  { n: 14, chapter: 'contact', Component: () => <ContactPage page={14} /> },
 ];
 
 export const chapterOf = (page: number) => PAGES[page - 1]?.chapter ?? 'cover';

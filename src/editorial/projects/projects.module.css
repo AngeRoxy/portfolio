@@ -1,0 +1,528 @@
+.page {
+  position: absolute;
+  inset: 0;
+  color: var(--color-paper);
+}
+
+.red {
+  background: var(--color-red);
+}
+
+.red::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 80% 20%, rgba(255, 255, 255, 0.08), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 10% 100%, rgba(0, 0, 0, 0.35), transparent 70%);
+}
+
+.ink {
+  background: #0d0d0e;
+}
+
+.scroll {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 6cqh 7cqw 7.5cqh 6cqw;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+/* right-hand pages: the wider margin goes to the spine */
+.right .scroll {
+  padding: 6cqh 7cqw 7.5cqh 9cqw;
+}
+
+.paper {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* the chapter number would vanish in red on red */
+.kickerOnRed span:first-child {
+  color: var(--color-ink);
+}
+
+/* ------------------------------------------------ the headline */
+
+.headline {
+  margin: 2.6cqh 0 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-size: min(8.4cqw, 5.8cqh);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 62;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.headlineTail {
+  font-family: var(--font-serif);
+  font-size: 0.82em;
+  font-weight: 400;
+  font-style: italic;
+  font-variation-settings: normal;
+  line-height: 1.05;
+  text-transform: none;
+  color: var(--color-ink);
+}
+
+/* ------------------------------------------------ prints */
+
+.prints {
+  position: relative;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 2.45;
+  margin: 2.6cqh 0 2.4cqh;
+}
+
+.printsInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.print {
+  margin: 0;
+  border: max(3px, 0.6cqw) solid var(--color-paper);
+  background: #000;
+  box-shadow:
+    0 0.4cqw 0.8cqw rgba(0, 0, 0, 0.25),
+    0 2.4cqw 4.8cqw rgba(0, 0, 0, 0.35);
+}
+
+.print img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) contrast(1.08) brightness(0.96);
+  transition: filter 0.9s var(--ease-soft);
+}
+
+.printsInner:hover .print img,
+.printsInner:focus-within .print img {
+  filter: none;
+}
+
+.printFront {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 78%;
+  transform: rotate(-2deg) translateZ(20px);
+}
+
+.printBack {
+  position: absolute;
+  top: 0;
+  right: 1%;
+  width: 44%;
+  transform: rotate(3.5deg) translateZ(-30px);
+}
+
+.printSolo {
+  transform: rotate(2.5deg);
+}
+
+/* ------------------------------------------------ project text */
+
+.text {
+  position: relative;
+}
+
+.index {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  letter-spacing: 0.16em;
+  opacity: 0.85;
+}
+
+.indexTotal {
+  opacity: 0.55;
+}
+
+.name {
+  margin: 0.4cqh 0 0;
+  font-family: var(--font-display);
+  font-size: min(7.8cqw, 5cqh);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 62;
+  line-height: 0.92;
+}
+
+.kind {
+  margin: 0.6cqh 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--type-body);
+  line-height: 1.2;
+}
+
+.statusRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em 1.6em;
+  align-items: center;
+  margin: 1.1cqh 0 1.3cqh;
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.status {
+  display: inline-flex;
+  gap: 0.7em;
+  align-items: center;
+  padding: 0.45em 0.9em;
+  border: 1px solid rgba(243, 240, 234, 0.45);
+  border-radius: 99px;
+}
+
+.statusDot {
+  width: 0.6em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.status[data-live='true'] .statusDot {
+  opacity: 1;
+  animation: live 2.4s ease-in-out infinite;
+}
+
+@keyframes live {
+  50% {
+    box-shadow: 0 0 0 0.45em rgba(243, 240, 234, 0);
+    opacity: 0.55;
+  }
+}
+
+.visit {
+  position: relative;
+  padding: 0.45em 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.visit::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.2em;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right center;
+  transition: transform 0.5s var(--ease-expo);
+}
+
+.visit:hover::after {
+  transform: scaleX(0.35);
+}
+
+/* what the application is for, before the details */
+.overview {
+  margin: 0 0 1.2cqh;
+  font-family: var(--font-text);
+  font-size: var(--type-dense);
+  line-height: 1.42;
+}
+
+.label {
+  margin: 0 0 0.6cqh;
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: 5cqw;
+  font-family: var(--font-text);
+  font-size: var(--type-dense);
+  line-height: 1.34;
+}
+
+.features li {
+  break-inside: avoid;
+  margin-bottom: 0.4em;
+  padding-left: 1.3em;
+  text-indent: -1.3em;
+}
+
+.features li::before {
+  content: '—';
+  display: inline-block;
+  width: 1.3em;
+  text-indent: 0;
+  color: var(--color-red-title);
+}
+
+.red .features li::before {
+  color: var(--color-ink);
+}
+
+.stackLabel {
+  margin-right: 0.4em;
+  opacity: 0.75;
+}
+
+.stack {
+  margin: 1.2cqh 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* ------------------------------------------------ the dossier's contents (opening page) */
+
+.contents {
+  margin-top: auto;
+  padding-top: 1cqh;
+}
+
+.contents ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(243, 240, 234, 0.4);
+}
+
+.contentsEntry {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0 3cqw;
+  align-items: baseline;
+  width: 100%;
+  padding: 1.3cqh 0;
+  border: 0;
+  border-bottom: 1px solid rgba(243, 240, 234, 0.3);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.contentsEntry:focus-visible {
+  outline-color: var(--color-paper);
+}
+
+.contentsNumber,
+.contentsPage {
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  letter-spacing: 0.12em;
+}
+
+.contentsNumber {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.contentsText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+}
+
+.contentsName {
+  font-family: var(--font-display);
+  font-size: var(--type-sub);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 62;
+  line-height: 1;
+  transition: color 0.35s ease;
+}
+
+.contentsKind {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--type-meta);
+  line-height: 1.2;
+}
+
+.contentsPage {
+  transition: transform 0.5s var(--ease-expo);
+}
+
+.contentsEntry:hover .contentsName,
+.contentsEntry:focus-visible .contentsName {
+  color: var(--color-ink);
+}
+
+.contentsEntry:hover .contentsPage {
+  transform: translateX(0.4em);
+}
+
+/* ------------------------------------------------ one project, one page */
+
+.paper .soloKicker {
+  color: var(--color-graphite);
+}
+
+.paper .soloKicker span:first-child {
+  color: var(--color-red);
+}
+
+.solo {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.soloText .name {
+  font-size: min(10.5cqw, 6.6cqh);
+}
+
+.soloText .kind {
+  font-size: var(--type-body);
+}
+
+.soloText .overview {
+  margin-bottom: 1.8cqh;
+  font-size: var(--type-body);
+  line-height: 1.45;
+}
+
+.soloText .features {
+  columns: 1;
+  font-size: clamp(14.5px, 3.15cqw, 19px);
+  line-height: 1.42;
+}
+
+.soloText .features li {
+  margin-bottom: 0.42em;
+}
+
+.paper .status {
+  border-color: rgba(11, 11, 12, 0.4);
+}
+
+.paper .features li::before {
+  color: var(--color-red);
+}
+
+/* a screenshot beside the name; the explanation then runs the full measure */
+.withPrint {
+  display: grid;
+  grid-template-columns: 1fr 42%;
+  column-gap: 4cqw;
+  align-content: center;
+  align-items: end;
+}
+
+.withPrint .text {
+  display: contents;
+}
+
+.withPrint .text > * {
+  grid-column: 1;
+}
+
+.withPrint .text > .overview,
+.withPrint .text > .label,
+.withPrint .text > .features,
+.withPrint .text > .stack {
+  grid-column: 1 / -1;
+}
+
+.sidePrint {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: center;
+}
+
+/* an outline figure behind the title, drawn from a fact of the project */
+.bigFigure {
+  position: absolute;
+  top: -8cqh;
+  right: -2cqw;
+  font-family: var(--font-display);
+  font-size: 18cqh;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 62;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(243, 240, 234, 0.2);
+  pointer-events: none;
+  user-select: none;
+}
+
+.paper .bigFigure {
+  -webkit-text-stroke-color: rgba(11, 11, 12, 0.2);
+}
+
+.pending {
+  opacity: 0.7;
+}
+
+/* ------------------------------------------------ phones */
+
+@container (aspect-ratio < 0.7) {
+  .scroll,
+  .right .scroll {
+    padding: 6cqh 7cqw 9cqh;
+  }
+
+  .headline {
+    font-size: 14cqw;
+  }
+
+  .name,
+  .soloText .name {
+    font-size: 15cqw;
+  }
+
+  .features {
+    columns: 1;
+  }
+
+  .solo {
+    justify-content: flex-start;
+    padding-top: 3cqh;
+  }
+
+  .withPrint {
+    grid-template-columns: 1fr;
+  }
+
+  .withPrint .text > *,
+  .sidePrint {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .sidePrint {
+    margin: 0 0 3cqh;
+    grid-row: 1;
+  }
+
+  .bigFigure {
+    top: -2cqh;
+    font-size: 30cqw;
+    -webkit-text-stroke-color: rgba(243, 240, 234, 0.13);
+  }
+
+  .paper .bigFigure {
+    -webkit-text-stroke-color: rgba(11, 11, 12, 0.13);
+  }
+}

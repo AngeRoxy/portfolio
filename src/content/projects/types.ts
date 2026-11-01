@@ -2,6 +2,8 @@ import type { Localized, Missing } from '../types';
 
 export interface ProjectImage {
   src: string;
+  width: number;
+  height: number;
   device: 'desktop' | 'tablet' | 'mobile';
   alt: Localized;
   /** Reminder for anything in the capture that must be checked before publication. */

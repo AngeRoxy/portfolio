@@ -7,6 +7,7 @@ import type { Locale } from '@/content/types';
 import { IntroSequence } from '@/sequences/IntroSequence';
 import { BottomBar, CvButton, LOCALE_STORAGE_KEY, MUTED_STORAGE_KEY, TopBar } from '@/ui/Chrome';
 import { Cursor } from '@/ui/Cursor';
+import { HowTo } from '@/ui/HowTo';
 import { Book } from './Book';
 import { PAGE_COUNT, pageToPosition, positionToPage, visiblePages } from './pagination';
 import { flipController, PLAY_DURATION } from './FlipController';
@@ -157,6 +158,7 @@ export function Edition({ locale }: { locale: Locale }) {
       <TopBar />
       <BottomBar />
       <CvButton />
+      <HowTo />
       {!introGone && brief !== null && <IntroSequence brief={brief} onReveal={onReveal} onDone={onIntroDone} />}
       <Cursor />
     </main>

@@ -1,35 +1,40 @@
 import type { Project } from './types';
 
-/** Source: CV de Roxanne Kouadio. Empty fields (null) are still to be provided. */
+/** Source: CV de Roxanne Kouadio, explained in plain words. Empty fields (null) are still to be provided. */
 export const oxmoon: Project = {
   slug: 'oxmoon',
   name: 'OXMOON',
   kind: {
-    fr: 'Logiciel de gestion hôtelière',
-    en: 'Hotel management software',
+    fr: 'Un logiciel pour gérer un hôtel',
+    en: 'Software to run a hotel',
   },
-  status: null,
+  status: { fr: 'Pas encore en ligne', en: 'Not live yet' },
   url: null,
   stack: ['Next.js', 'TypeScript', 'Supabase'],
-  overview: null,
+  overview: {
+    fr: 'Un outil en ligne qui rassemble le travail quotidien d’un hôtel, de la réservation à la facture.',
+    en: 'An online tool that brings a hotel’s daily work together, from booking to invoice.',
+  },
   problem: null,
   solution: null,
   features: {
     fr: [
-      'Réservations, check-in, facturation, planning des chambres, personnel',
-      'Inscription autonome des hôtels et paramétrage de l’établissement',
-      'Sécurité renforcée par politiques RLS',
+      'Les réservations, l’accueil des clients à leur arrivée, la facturation, le planning des chambres et la gestion du personnel',
+      'L’inscription d’un hôtel en autonomie, puis le réglage de son établissement',
+      'Des données protégées dans la base : chacun n’accède qu’à ce qui le concerne',
     ],
     en: [
-      'Bookings, check-in, invoicing, room planning, staff',
-      'Self-service hotel sign-up and property settings',
-      'Hardened security with RLS policies',
+      'Bookings, guest check-in, invoicing, room planning and staff management',
+      'A hotel signs up on its own, then sets up its property',
+      'Data protected in the database itself: everyone only reaches what concerns them',
     ],
   },
   result: null,
   images: [
     {
       src: '/projects/oxmoon/hero.webp',
+      width: 1896,
+      height: 873,
       device: 'desktop',
       alt: { fr: 'Page d’accueil d’OXMOON', en: 'OXMOON landing page' },
     },

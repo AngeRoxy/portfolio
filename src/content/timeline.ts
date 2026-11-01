@@ -1,21 +1,27 @@
-import type { Localized, Missing } from './types';
+import type { Localized } from './types';
 
 export interface TimelineEntry {
   id: string;
-  /** Display period, e.g. "2023 — 2025". `null` means the date is still missing. */
-  period: string | Missing;
+  /** The monumental year on the opening page. Entries sharing a mark share the numeral. */
+  mark: string;
+  /** Display period, e.g. "2023 — 2025". */
+  period: Localized;
   kind: 'diploma' | 'training' | 'event';
   title: Localized;
   institution: string;
+  detail?: Localized;
   /** Set to false to hide an entry without deleting it. */
   visible: boolean;
 }
 
-/** Source: CV de Roxanne Kouadio. No certification is listed on the CV. */
+const same = (text: string): Localized => ({ fr: text, en: text });
+
+/** Source: CV de Roxanne Kouadio (formation, expérience & événements) + dates du bootcamp données par Roxanne. */
 export const timeline: TimelineEntry[] = [
   {
     id: 'bac',
-    period: '2022',
+    mark: '2022',
+    period: same('2022'),
     kind: 'diploma',
     title: { fr: 'Baccalauréat', en: 'Baccalauréat (high-school diploma)' },
     institution: 'Collège privé Mallet de Port-Bouët',
@@ -23,18 +29,20 @@ export const timeline: TimelineEntry[] = [
   },
   {
     id: 'licence',
-    period: '2023 — 2025',
+    mark: '2025',
+    period: same('2023 — 2025'),
     kind: 'diploma',
     title: {
-      fr: 'Licence professionnelle en informatique — Développement d’applications (IDA, BAC+3)',
-      en: 'Professional bachelor’s degree in computer science — Application development (IDA)',
+      fr: 'Licence professionnelle en informatique, Développement d’applications (IDA, BAC+3)',
+      en: 'Professional bachelor’s degree in computer science, Application development (IDA)',
     },
     institution: 'IUT d’Abidjan',
     visible: true,
   },
   {
     id: 'gomycode',
-    period: null, // À COMPLÉTER : dates du bootcamp
+    mark: '2026',
+    period: { fr: 'Février — juillet 2026', en: 'February — July 2026' },
     kind: 'training',
     title: {
       fr: 'Bootcamp de développement logiciel avec compétences en IA',
@@ -45,13 +53,18 @@ export const timeline: TimelineEntry[] = [
   },
   {
     id: 'systalink',
-    period: '2026',
+    mark: '2026',
+    period: same('2026'),
     kind: 'event',
     title: {
-      fr: 'Coupe d’Afrique des Développeurs — Hackathon Systalink',
-      en: 'African Developers Cup — Systalink Hackathon',
+      fr: 'Coupe d’Afrique des Développeurs, Hackathon Systalink',
+      en: 'African Developers Cup, Systalink Hackathon',
     },
-    institution: 'Équipe de 3 développeurs · front-end de l’espace client',
-    visible: false, // À VALIDER : afficher le hackathon dans le parcours ?
+    institution: 'Systalink',
+    detail: {
+      fr: 'Équipe de 3 développeurs : front-end de l’espace client, travail collaboratif par branches Git.',
+      en: 'Team of 3 developers: front-end of the customer area, collaborative work with Git branches.',
+    },
+    visible: true,
   },
 ];

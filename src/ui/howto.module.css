@@ -1,0 +1,467 @@
+/* « Comment feuilleter ? » — a small printed card laid beside the magazine */
+
+.guide {
+  position: fixed;
+  left: max(24px, env(safe-area-inset-left));
+  bottom: 92px;
+  z-index: 38;
+  width: min(340px, calc(100vw - 32px));
+  padding: 22px 22px 20px;
+  color: var(--color-paper);
+  background: rgba(18, 18, 20, 0.95);
+  border: 1px solid rgba(243, 240, 234, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  transition:
+    opacity 0.6s var(--ease-soft),
+    transform 0.8s var(--ease-expo),
+    visibility 0s linear 0s;
+}
+
+.guide[data-open='false'] {
+  opacity: 0;
+  transform: translateY(10px);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.45s var(--ease-soft),
+    transform 0.6s var(--ease-expo),
+    visibility 0s linear 0.6s;
+}
+
+.close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  font-family: var(--font-text);
+  font-size: 22px;
+  line-height: 1;
+  color: rgba(243, 240, 234, 0.6);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.close:hover {
+  color: var(--color-red-title);
+}
+
+.title {
+  margin: 0;
+  padding-right: 36px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.rule {
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin: 10px 0 16px;
+  background: var(--color-red-title);
+}
+
+.steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 14px;
+  align-items: center;
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.4;
+  color: rgba(243, 240, 234, 0.94);
+}
+
+.guide[data-open='true'] .step {
+  animation: step-in 0.8s var(--ease-expo) both;
+  animation-delay: calc(var(--i) * 120ms + 180ms);
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.footnote {
+  margin: 14px 0 16px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.35;
+  color: rgba(243, 240, 234, 0.68);
+}
+
+.ok {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-paper);
+  background: var(--color-red);
+  border: 0;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.ok:hover {
+  background: var(--color-red-title);
+}
+
+/* ------------------------------------------------ the drawings
+   At rest (and with reduced motion) each one shows its gesture halfway through. */
+
+.figure {
+  display: block;
+  width: 64px;
+  height: 48px;
+  overflow: visible;
+}
+
+.figure * {
+  transform-box: view-box;
+}
+
+.paper {
+  fill: rgba(243, 240, 234, 0.08);
+  stroke: rgba(243, 240, 234, 0.55);
+  stroke-width: 1;
+}
+
+.sheet {
+  fill: rgba(243, 240, 234, 0.88);
+}
+
+.spine {
+  stroke: rgba(243, 240, 234, 0.55);
+  stroke-width: 1;
+}
+
+.gap {
+  fill: rgb(18, 18, 20);
+}
+
+.fold {
+  fill: var(--color-red-title);
+}
+
+.cursor {
+  fill: var(--color-paper);
+  stroke: #0b0b0c;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+.phone {
+  fill: none;
+  stroke: rgba(243, 240, 234, 0.55);
+  stroke-width: 1.2;
+}
+
+.finger {
+  fill: var(--color-red-title);
+  opacity: 0.9;
+  transform: translateX(-8px);
+}
+
+.trail {
+  stroke: var(--color-red-title);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 16;
+  stroke-dashoffset: 8;
+  opacity: 0.6;
+}
+
+/* 1 · the corner lifts under the cursor */
+.corner {
+  transform-origin: 50px 42px;
+}
+
+.cornerCursor {
+  transform: translate(47px, 39px);
+}
+
+/* 2 · the right-hand sheet swings over the spine */
+.turningSheet {
+  transform-origin: 32px 25px;
+  transform: scaleX(0.3);
+}
+
+.turnCursor {
+  transform: translate(36px, 33px);
+}
+
+/* 3 · the fingertip slides, the page leaves */
+.swipePage {
+  transform-origin: 24px 24px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .corner {
+    animation: corner-lift 3.2s var(--ease-soft) infinite;
+  }
+
+  .cornerCursor {
+    animation: corner-cursor 3.2s var(--ease-soft) infinite;
+  }
+
+  .turningSheet {
+    animation: sheet-turn 3.6s var(--ease-soft) infinite;
+  }
+
+  .turnCursor {
+    animation: turn-cursor 3.6s var(--ease-soft) infinite;
+  }
+
+  .swipePage {
+    animation: swipe-page 3s var(--ease-soft) infinite;
+  }
+
+  .finger {
+    animation: finger 3s var(--ease-soft) infinite;
+  }
+
+  .trail {
+    animation: trail 3s var(--ease-soft) infinite;
+  }
+}
+
+@keyframes corner-lift {
+  0%,
+  35% {
+    transform: scale(0);
+  }
+  55%,
+  80% {
+    transform: scale(1);
+  }
+  95%,
+  100% {
+    transform: scale(0);
+  }
+}
+
+@keyframes corner-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(24px, 16px);
+  }
+  12% {
+    opacity: 1;
+  }
+  45%,
+  80% {
+    opacity: 1;
+    transform: translate(47px, 39px);
+  }
+  95%,
+  100% {
+    opacity: 0;
+    transform: translate(47px, 39px);
+  }
+}
+
+@keyframes sheet-turn {
+  0% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+  10%,
+  20% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  60%,
+  80% {
+    opacity: 1;
+    transform: scaleX(-1);
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes turn-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(52px, 33px);
+  }
+  10%,
+  20% {
+    opacity: 1;
+    transform: translate(52px, 33px);
+  }
+  60%,
+  80% {
+    opacity: 1;
+    transform: translate(12px, 33px);
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: translate(12px, 33px);
+  }
+}
+
+@keyframes swipe-page {
+  0%,
+  20% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  60% {
+    opacity: 0.2;
+    transform: scaleX(0.04);
+  }
+  70% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+  90%,
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes finger {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  12%,
+  20% {
+    opacity: 0.9;
+    transform: none;
+  }
+  60% {
+    opacity: 0.9;
+    transform: translateX(-16px);
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+@keyframes trail {
+  0%,
+  20% {
+    opacity: 0;
+    stroke-dashoffset: 16;
+  }
+  60% {
+    opacity: 0.6;
+    stroke-dashoffset: 0;
+  }
+  72%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ------------------------------------------------ docked: a compact strip above the page controls */
+
+.guide[data-placement='docked'] {
+  left: 50%;
+  translate: -50% 0;
+  bottom: 88px;
+  width: min(700px, calc(100vw - 32px));
+  padding: 16px 20px 14px;
+}
+
+.guide[data-placement='docked'] .rule {
+  margin: 8px 0 12px;
+}
+
+.guide[data-placement='docked'] .steps {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px 18px;
+}
+
+.guide[data-placement='docked'] .step {
+  grid-template-columns: 48px 1fr;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.guide[data-placement='docked'] .figure {
+  width: 48px;
+  height: 36px;
+}
+
+.guide[data-placement='docked'] .actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.guide[data-placement='docked'] .footnote {
+  margin: 0;
+  font-size: 14px;
+}
+
+.guide[data-placement='docked'] .ok {
+  flex: none;
+}
+
+/* phones and short windows: the strip runs the width of the screen */
+@media (max-width: 639px), (max-height: 559px) {
+  .guide[data-placement='docked'] {
+    left: 10px;
+    right: 10px;
+    translate: none;
+    bottom: calc(66px + env(safe-area-inset-bottom));
+    width: auto;
+    padding: 12px 14px 12px;
+  }
+
+  .guide[data-placement='docked'] .title {
+    font-size: 13px;
+  }
+
+  .guide[data-placement='docked'] .rule {
+    margin: 6px 0 8px;
+  }
+
+  .guide[data-placement='docked'] .actions {
+    margin-top: 8px;
+  }
+
+  .guide[data-placement='docked'] .footnote {
+    font-size: 13px;
+  }
+
+  .guide[data-placement='docked'] .ok {
+    min-height: 40px;
+    padding: 0 16px;
+  }
+}

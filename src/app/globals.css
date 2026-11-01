@@ -115,6 +115,30 @@ body {
   color: var(--color-ink);
 }
 
+/* Reading scale shared by every page. Sizes follow the page (cqw) so each composition keeps
+   its balance from laptop to large screen; the px floors keep a small laptop comfortable. */
+.page {
+  --type-label: clamp(10.5px, 2.25cqw, 13.5px); /* mono small capitals: kickers, dates, folios */
+  --type-meta: clamp(12.5px, 2.85cqw, 16px); /* places, captions, notes */
+  --type-dense: clamp(13px, 2.85cqw, 17px); /* lists on crowded pages */
+  --type-body: clamp(14.5px, 3.35cqw, 20px);
+  --type-lead: clamp(15.5px, 3.7cqw, 21px);
+  --type-sub: clamp(18px, 4.4cqw, 30px);
+  --leading-body: 1.58;
+}
+
+/* phones: one page fills the screen and scrolls, so the floors carry the reading */
+@container (aspect-ratio < 0.7) {
+  .page > * {
+    --type-label: clamp(11.5px, 2.9cqw, 13px);
+    --type-meta: clamp(14.5px, 3.9cqw, 16px);
+    --type-dense: clamp(15.5px, 4.1cqw, 17px);
+    --type-body: clamp(16px, 4.3cqw, 18px);
+    --type-lead: clamp(17px, 4.6cqw, 19px);
+    --type-sub: clamp(20px, 5.6cqw, 24px);
+  }
+}
+
 .page[data-hidden='true'] {
   opacity: 0;
   pointer-events: none;
@@ -212,6 +236,12 @@ body {
   animation-duration: 1.4s;
 }
 
+[data-reveal=play] .rv[data-rv=flap] {
+  animation-name: rv-flap;
+  animation-duration: 0.9s;
+  backface-visibility: hidden;
+}
+
 [data-reveal=play] .rv[data-rv=stretch] {
   animation-name: rv-stretch;
   animation-duration: 1.6s;
@@ -252,6 +282,17 @@ body {
 @keyframes rv-line {
   from {
     transform: scaleX(0);
+  }
+}
+
+/* split-flap digits drop from their hinge */
+@keyframes rv-flap {
+  from {
+    opacity: 0;
+    transform: rotateX(-100deg);
+  }
+  30% {
+    opacity: 1;
   }
 }
 

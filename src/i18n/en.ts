@@ -3,7 +3,7 @@ import type { Dictionary } from './fr';
 export const en: Dictionary = {
   meta: {
     title: 'Roxanne Kouadio — The Digital Edition',
-    description: 'Portfolio of Roxanne Kouadio, application developer, as an interactive digital magazine.',
+    description: 'Portfolio of Roxanne Kouadio, full-stack developer, as an interactive digital magazine.',
   },
   edition: {
     name: 'The Digital Edition',
@@ -25,6 +25,7 @@ export const en: Dictionary = {
     closeMenu: 'Close menu',
     fullscreen: 'Full screen',
     exitFullscreen: 'Exit full screen',
+    howTo: 'How to turn the pages?',
     position: (label: string, total: number) => `${label} of ${total}`,
   },
   chapters: {
@@ -36,6 +37,17 @@ export const en: Dictionary = {
     method: 'How I work',
     contact: 'Contact',
   },
+  howTo: {
+    title: 'How to turn the pages?',
+    corners: 'Hover over the corners to lift the pages.',
+    turn: 'Click or drag to turn the pages.',
+    swipe: 'On mobile, swipe with your finger.',
+    swipeTouch: 'Swipe with your finger to turn the pages.',
+    arrows: 'The arrows at the bottom of the screen and on your keyboard work too.',
+    arrowsTouch: 'The arrows at the bottom of the screen work too.',
+    ok: 'Got it',
+    close: 'Close the guide',
+  },
   ui: {
     cv: 'Download my CV',
     soundOn: 'Turn sound on',
@@ -43,7 +55,34 @@ export const en: Dictionary = {
     language: 'Language',
     skipIntro: 'Skip intro',
   },
-  placeholder: {
-    note: 'Chapter being typeset',
+  journey: {
+    title: ['Journey', '& education'],
+    kinds: { diploma: 'Degree', training: 'Training', event: 'Event' },
+    languages: 'Languages',
+  },
+  projects: {
+    title: ['Three applications.', 'Three industries.'],
+    visit: 'Visit the project',
+    noCapture: 'Screenshots coming soon',
+    built: 'What I built',
+    contents: 'In this section',
+    tech: 'Technologies',
+  },
+  skills: {
+    title: ['What I use,', 'and where.'],
+    note: 'No gauges: every dot points to a project featured in this issue.',
+    everywhere: (names: string) => `${names}: in all three projects.`,
+    poster: 'From the front-end to the database',
+  },
+  method: {
+    kicker: 'Method',
+    inProjects: 'In my projects',
+  },
+  contact: {
+    title: ['Let’s write', 'what’s next.'],
+    copy: 'Copy',
+    copied: 'Copied',
+    close: 'Close the edition',
+    interests: 'Off the page',
   },
 };
