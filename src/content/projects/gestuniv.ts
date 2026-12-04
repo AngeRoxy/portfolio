@@ -1,8 +1,8 @@
 import type { Project } from './types';
 
 /**
- * Source: CV de Roxanne Kouadio, explained in plain words; the five spaces as described on gestuniv.online.
- * No Firebase-to-Supabase migration took place (Roxanne, 2026-11-01), although the CV mentions one.
+ * Source: CV de Roxanne Kouadio (version du 04/12/2026: Firebase, no migration), explained in plain words;
+ * the five spaces as described on gestuniv.online. Vercel kept at Roxanne's request (the site is served by Vercel).
  * Empty fields (null) are still to be provided.
  */
 export const gestuniv: Project = {
@@ -14,10 +14,10 @@ export const gestuniv: Project = {
   },
   status: { fr: 'En ligne', en: 'Live' },
   url: 'https://www.gestuniv.online/',
-  stack: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS v4', 'shadcn/ui', 'Vercel'],
+  stack: ['Next.js', 'TypeScript', 'Firebase', 'Tailwind CSS', 'shadcn/ui', 'Vercel'],
   overview: {
-    fr: 'Une application en ligne, sur abonnement, qui réunit l’administration, les enseignants, les étudiants et les parents. Chaque université y a son propre espace, séparé des autres.',
-    en: 'An online, subscription-based application that brings together administrators, teachers, students and parents. Each university has its own space, kept apart from the others.',
+    fr: 'Une application en ligne, sur abonnement, qui réunit l’administration, les enseignants, les étudiants et les parents. Chaque université y a son propre espace, séparé des autres et sécurisé avec Firebase.',
+    en: 'An online, subscription-based application that brings together administrators, teachers, students and parents. Each university has its own space, kept apart from the others and secured with Firebase.',
   },
   problem: null,
   solution: null,

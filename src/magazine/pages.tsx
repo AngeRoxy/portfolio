@@ -43,7 +43,7 @@ export const PAGES: PageDef[] = [
     ),
   },
   { n: 7, chapter: 'projects', Component: () => <ProjectPage project={gestuniv} page={7} tone="ink" figure="5" /> },
-  { n: 8, chapter: 'projects', Component: () => <ProjectPage project={pepitesKids} page={8} tone="paper" figure="360°" /> },
+  { n: 8, chapter: 'projects', Component: () => <ProjectPage project={pepitesKids} page={8} tone="paper" withPrint /> },
   { n: 9, chapter: 'projects', Component: () => <ProjectPage project={oxmoon} page={9} tone="ink" withPrint /> },
   { n: 10, chapter: 'skills', Component: () => <SkillsPosterPage page={10} /> },
   { n: 11, chapter: 'skills', Component: () => <SkillsIndexPage page={11} /> },

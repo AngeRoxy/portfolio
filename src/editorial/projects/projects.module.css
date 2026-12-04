@@ -437,6 +437,7 @@
   grid-column: 1;
 }
 
+.withPrint .text > .statusRow,
 .withPrint .text > .overview,
 .withPrint .text > .label,
 .withPrint .text > .features,
@@ -447,7 +448,7 @@
 .sidePrint {
   position: relative;
   grid-column: 2;
-  grid-row: 1 / span 4;
+  grid-row: 1 / span 3;
   align-self: center;
 }
 

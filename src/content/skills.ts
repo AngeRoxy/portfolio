@@ -43,10 +43,10 @@ export const skills: SkillGroup[] = [
     items: [
       { name: 'Node.js', usedIn: [] },
       { name: 'Express', usedIn: [] },
-      { name: 'Supabase', featured: true, usedIn: ['gestuniv', 'pepites-kids', 'oxmoon'] },
+      { name: 'Supabase', featured: true, usedIn: ['pepites-kids', 'oxmoon'] },
       { name: 'PostgreSQL', usedIn: ['pepites-kids'] },
       { name: 'MongoDB', usedIn: [] },
-      { name: 'Firebase', usedIn: [] },
+      { name: 'Firebase', usedIn: ['gestuniv'] },
     ],
   },
   {
@@ -55,7 +55,7 @@ export const skills: SkillGroup[] = [
     items: [
       { name: 'Git', usedIn: [] },
       { name: 'GitHub', usedIn: [] },
-      { name: 'Vercel', usedIn: ['gestuniv'] },
+      { name: 'Vercel', usedIn: ['gestuniv', 'pepites-kids'] },
       { name: 'Resend', usedIn: [] },
       { name: { fr: 'Paiement mobile', en: 'Mobile payment' }, usedIn: ['gestuniv'] },
     ],
