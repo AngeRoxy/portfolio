@@ -76,7 +76,7 @@
   position: relative;
   flex: none;
   width: 100%;
-  aspect-ratio: 2.45;
+  aspect-ratio: 2.75;
   margin: 2.6cqh 0 2.4cqh;
 }
 
@@ -104,7 +104,8 @@
 }
 
 .printsInner:hover .print img,
-.printsInner:focus-within .print img {
+.printsInner:focus-within .print img,
+.galleryStage:hover .print img {
   filter: none;
 }
 
@@ -309,7 +310,7 @@
   gap: 0 3cqw;
   align-items: baseline;
   width: 100%;
-  padding: 1.3cqh 0;
+  padding: 0.9cqh 0;
   border: 0;
   border-bottom: 1px solid rgba(243, 240, 234, 0.3);
   background: none;
@@ -476,6 +477,58 @@
   opacity: 0.7;
 }
 
+/* ------------------------------------------------ a project's facing page: computer and phone */
+
+.gallery {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  padding: 2cqh 0;
+}
+
+.galleryStage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.2;
+  max-height: 100%;
+}
+
+.galleryDesktop {
+  position: absolute;
+  top: 4%;
+  left: 0;
+  width: 84%;
+  transform: rotate(-2deg) translateZ(10px);
+}
+
+.galleryMobile {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 27%;
+  transform: rotate(3deg) translateZ(30px);
+}
+
+.galleryCaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em 1.6em;
+  align-items: baseline;
+  margin: 0;
+  padding-top: 1.4cqh;
+  border-top: 1px solid rgba(243, 240, 234, 0.3);
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.galleryName {
+  font-weight: 700;
+  color: var(--color-red-title);
+}
+
 /* ------------------------------------------------ phones */
 
 @container (aspect-ratio < 0.7) {
@@ -525,5 +578,18 @@
 
   .paper .bigFigure {
     -webkit-text-stroke-color: rgba(11, 11, 12, 0.13);
+  }
+
+  .galleryStage {
+    aspect-ratio: 0.95;
+  }
+
+  .galleryDesktop {
+    top: 0;
+    width: 100%;
+  }
+
+  .galleryMobile {
+    width: 40%;
   }
 }

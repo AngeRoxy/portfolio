@@ -7,7 +7,7 @@ import styles from './skills.module.css';
 
 const everywhere = skills.flatMap((g) => g.items).filter((s) => s.usedIn.length === projects.length);
 
-/** Every skill on the CV against the three projects of the issue: proof by use instead of gauges. */
+/** Every skill on the CV against the projects of the issue: proof by use instead of gauges. */
 export function SkillsIndexPage({ page }: { page: number }) {
   const { locale, dict } = useEdition();
   const [row, setRow] = useState<string | null>(null);

@@ -61,17 +61,18 @@ export const en: Dictionary = {
     languages: 'Languages',
   },
   projects: {
-    title: ['Three applications.', 'Three industries.'],
+    title: ['Four projects.', 'Four industries.'],
     visit: 'Visit the project',
     noCapture: 'Screenshots coming soon',
     built: 'What I built',
     contents: 'In this section',
     tech: 'Technologies',
+    demo: 'Demo · fictitious data',
   },
   skills: {
     title: ['What I use,', 'and where.'],
     note: 'No gauges: every dot points to a project featured in this issue.',
-    everywhere: (names: string) => `${names}: in all three projects.`,
+    everywhere: (names: string) => `${names}: in all four projects.`,
     poster: 'From the front-end to the database',
   },
   method: {

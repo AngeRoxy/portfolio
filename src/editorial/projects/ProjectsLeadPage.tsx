@@ -9,7 +9,7 @@ import styles from './projects.module.css';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-/** Opening of the dossier: the headline, GestUniv's prints, and the contents of the three pages that follow. */
+/** Opening of the dossier: the headline, GestUniv's prints, and the contents of the pages that follow. */
 export function ProjectsLeadPage({ page, contents }: { page: number; contents: { project: Project; page: number }[] }) {
   const { locale, dict } = useEdition();
   const [first, second] = dict.projects.title;

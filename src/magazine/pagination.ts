@@ -7,7 +7,7 @@
  */
 
 /** Must match the running order in pages.tsx (an even count: the back page lies alone on the left). */
-export const PAGE_COUNT = 14;
+export const PAGE_COUNT = 16;
 export const SHEET_COUNT = PAGE_COUNT / 2;
 
 export type Mode = 'spread' | 'single';

@@ -60,17 +60,18 @@ export const fr = {
     languages: 'Langues',
   },
   projects: {
-    title: ['Trois applications.', 'Trois métiers.'],
+    title: ['Quatre projets.', 'Quatre métiers.'],
     visit: 'Voir le projet',
     noCapture: 'Captures à venir',
     built: 'Ce que j’ai développé',
     contents: 'Dans ce dossier',
     tech: 'Technologies',
+    demo: 'Démonstration · données fictives',
   },
   skills: {
     title: ['Ce que j’utilise,', 'et où.'],
     note: 'Aucune jauge : chaque point renvoie à un projet présenté dans ce numéro.',
-    everywhere: (names: string) => `${names} : dans les trois projets.`,
+    everywhere: (names: string) => `${names} : dans les quatre projets.`,
     poster: 'Du front-end à la base de données',
   },
   method: {

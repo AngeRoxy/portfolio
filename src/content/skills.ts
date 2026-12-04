@@ -1,6 +1,6 @@
 import type { Localized } from './types';
 
-export type ProjectSlug = 'gestuniv' | 'pepites-kids' | 'oxmoon';
+export type ProjectSlug = 'gestuniv' | 'pepites-kids' | 'oxmoon' | 'eburnea';
 
 export interface Skill {
   /** Product names stay as they are; generic names are translated. */
@@ -22,18 +22,19 @@ export interface SkillGroup {
 
 /**
  * Source: the « Compétences » block of the CV, nothing else. No levels, no percentages, by design.
- * `usedIn` comes from the project stacks on the CV (React: the three Next.js projects).
+ * `usedIn` comes from the project stacks on the CV, and for Éburnéa from Roxanne's own description
+ * (React: every project is built with Next.js).
  */
 export const skills: SkillGroup[] = [
   {
     id: 'frontend',
     label: { fr: 'Front-end', en: 'Front-end' },
     items: [
-      { name: 'React', featured: true, usedIn: ['gestuniv', 'pepites-kids', 'oxmoon'] },
-      { name: 'Next.js', featured: true, usedIn: ['gestuniv', 'pepites-kids', 'oxmoon'] },
-      { name: 'TypeScript', featured: true, usedIn: ['gestuniv', 'oxmoon'] },
+      { name: 'React', featured: true, usedIn: ['gestuniv', 'pepites-kids', 'oxmoon', 'eburnea'] },
+      { name: 'Next.js', featured: true, usedIn: ['gestuniv', 'pepites-kids', 'oxmoon', 'eburnea'] },
+      { name: 'TypeScript', featured: true, usedIn: ['gestuniv', 'oxmoon', 'eburnea'] },
       { name: 'JavaScript', usedIn: [] },
-      { name: 'Tailwind CSS', usedIn: ['gestuniv', 'pepites-kids'] },
+      { name: 'Tailwind CSS', usedIn: ['gestuniv', 'pepites-kids', 'eburnea'] },
       { name: 'shadcn/ui', usedIn: ['gestuniv'] },
     ],
   },
@@ -55,7 +56,7 @@ export const skills: SkillGroup[] = [
     items: [
       { name: 'Git', usedIn: [] },
       { name: 'GitHub', usedIn: [] },
-      { name: 'Vercel', usedIn: ['gestuniv', 'pepites-kids'] },
+      { name: 'Vercel', usedIn: ['gestuniv', 'pepites-kids', 'eburnea'] },
       { name: 'Resend', usedIn: [] },
       { name: { fr: 'Paiement mobile', en: 'Mobile payment' }, usedIn: ['gestuniv'] },
     ],
